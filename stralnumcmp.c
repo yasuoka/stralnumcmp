@@ -52,7 +52,7 @@ stralnumcmp(const char *a, const char *b)
 		if (ani && bni) {	/* both are digit */
 			an = strtoimax(a + ai, &err, 10);
 			bn = strtoimax(b + bi, &err, 10);
-			cmp = an - bn;
+			cmp = (an > bn)? 1 : (an < bn)? -1 : 0;
 		} else {
 			cmp = strncmp(a + ai, b + bi, MINIMUM(ac, bc));
 			if (cmp == 0 && ac != bc)
