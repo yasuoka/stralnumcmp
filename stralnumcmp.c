@@ -66,5 +66,13 @@ stralnumcmp(const char *a, const char *b)
 	}
 	/* both of them are digit and both or one of them reaches nul char */
 
+	if (a[ai] != '\0')
+		/* a is not terminated yet */
+		return (1);
+	else if (b[bi] != '\0')
+		/* b is not terminated yet */
+		return (-1);
+
+	/* both are terminated */
 	return (ai - bi);	/* longer is bigger */
 }
