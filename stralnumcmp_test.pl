@@ -1,14 +1,18 @@
 require 'stralnumcmp.pl';
 
-@t1 = qw(10km 9km);
-@r1 = sort stralnumcmp @t1;
-die unless $r1[0] eq '9km';
-die unless $r1[1] eq '10km';
-
-@t2 = qw(part10.mp4 part9.mp4);
-@r2 = sort stralnumcmp @t2;
-die unless $r2[0] eq 'part9.mp4';
-die unless $r2[1] eq 'part10.mp4';
-
-die unless(stralnumcmp('!11', '11') < 0);
-die unless(stralnumcmp('!11', 'aa') < 0);
+die unless(stralnumcmp("JPN-Z",		"JPN-A") > 0);	# just a ascii sort
+die unless(stralnumcmp("2",		"1") > 0);	# just a ascii sort
+die unless(stralnumcmp("vic1",		"vic0") > 0);
+die unless(stralnumcmp("vic10",		"vic9") > 0);
+die unless(stralnumcmp("10",		"9") > 0);
+die unless(stralnumcmp("E10",		"E9") > 0);
+die unless(stralnumcmp("10E",		"9E") > 0);
+die unless(stralnumcmp("1.10",		"1.9") > 0);
+die unless(stralnumcmp("aa11",		"11bba") > 0);
+die unless(stralnumcmp("aaaa",		"aaaa") == 0);
+die unless(stralnumcmp("010",		"8") > 0);	# not a octal
+die unless(stralnumcmp("10000",		"010000") < 0);	# longer is bigger
+die unless(stralnumcmp("010000",	"10000") > 0);	# longer is bigger
+die unless(stralnumcmp("!11",		"aa") < 0);
+die unless(stralnumcmp("!11",		"11") < 0);
+die unless(stralnumcmp("1.0-beta1",	"1.0-beta1p1") < 0);

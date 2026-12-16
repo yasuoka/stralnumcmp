@@ -35,6 +35,7 @@ main(int argc, char *argv[])
 	ASSERT(stralnumcmp("010000",	"10000") > 0);	/* longer is bigger */
 	ASSERT(stralnumcmp("!11",	"aa") < 0);
 	ASSERT(stralnumcmp("!11",	"11") < 0);
+	ASSERT(stralnumcmp("1.0-beta1",	"1.0-beta1p1") < 0);
 
 	if (failed != 0)
 		abort();

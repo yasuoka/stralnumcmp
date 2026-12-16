@@ -23,6 +23,7 @@ class stralnumcmp_test(unittest.TestCase):
         self.assertTrue(stralnumcmp("010000",   "10000") > 0)
         self.assertTrue(stralnumcmp("!11",       "11") < 0)
         self.assertTrue(stralnumcmp("!11",       "aa") < 0)
+        self.assertTrue(stralnumcmp("1.0-beta1", "1.0-beta1p0") < 0)
 
 if __name__ == '__main__':
     unittest.main()

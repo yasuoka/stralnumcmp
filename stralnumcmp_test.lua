@@ -28,3 +28,4 @@ assert(stralnumcmp("010000",   "10000") > 0)
 -- comparing chars < '0'
 assert(stralnumcmp("!11",      "aa") < 0)
 assert(stralnumcmp("!11",      "11") < 0)
+assert(stralnumcmp("1.0-beta1","1.0-beta1p0") < 0)
